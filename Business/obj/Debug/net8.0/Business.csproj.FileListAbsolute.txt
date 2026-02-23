@@ -1,0 +1,17 @@
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Business.deps.json
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Business.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Business.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Data.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Entities.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Data.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/bin/Debug/net8.0/Entities.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.csproj.AssemblyReference.cache
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.AssemblyInfoInputs.cache
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.AssemblyInfo.cs
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.csproj.CoreCompileInputs.cache
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.csproj.Up2Date
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/refint/Business.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/Business.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Business/obj/Debug/net8.0/ref/Business.dll

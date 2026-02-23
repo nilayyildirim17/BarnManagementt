@@ -1,0 +1,11 @@
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/bin/Debug/net8.0/Entities.deps.json
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/bin/Debug/net8.0/Entities.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/bin/Debug/net8.0/Entities.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.AssemblyInfoInputs.cache
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.AssemblyInfo.cs
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.csproj.CoreCompileInputs.cache
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/refint/Entities.dll
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/Entities.pdb
+/Users/nilayyildirim/RiderProjects/BarnManagementt/Entities/obj/Debug/net8.0/ref/Entities.dll
