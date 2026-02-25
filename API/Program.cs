@@ -29,8 +29,6 @@ builder.Services.AddScoped<IFarmRepository, FarmRepository>();
 builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IAnimalTypeRepository, AnimalTypeRepository>();
-builder.Services.AddScoped<ISoldProductRepository, SoldProductRepository>();
-builder.Services.AddScoped<ISoldAnimalRepository, SoldAnimalRepository>();
 
 // Services
 builder.Services.AddScoped<IAuthService, AuthService>();

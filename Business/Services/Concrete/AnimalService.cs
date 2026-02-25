@@ -11,20 +11,17 @@ public class AnimalService : IAnimalService
     private readonly IFarmRepository _farmRepository;
     private readonly IUserRepository _userRepository;
     private readonly IAnimalTypeRepository _animalTypeRepository;
-    private readonly ISoldAnimalRepository _soldAnimalRepository;
 
     public AnimalService(
         IAnimalRepository animalRepository,
         IFarmRepository farmRepository,
         IUserRepository userRepository,
-        IAnimalTypeRepository animalTypeRepository,
-        ISoldAnimalRepository soldAnimalRepository)
+        IAnimalTypeRepository animalTypeRepository)
     {
         _animalRepository = animalRepository;
         _farmRepository = farmRepository;
         _userRepository = userRepository;
         _animalTypeRepository = animalTypeRepository;
-        _soldAnimalRepository = soldAnimalRepository;
     }
 
     public async Task<AnimalResponseDto> BuyAnimalAsync(int userId, BuyAnimalDto request)
@@ -91,31 +88,17 @@ public class AnimalService : IAnimalService
         user!.Balance += soldPrice;
         _userRepository.Update(user);
 
-        // SoldAnimal tablosuna taşı
-        var soldAnimal = new SoldAnimal
-        {
-            Name = animal.Name,
-            Type = animal.Type,
-            Price = animal.Price,
-            SoldPrice = soldPrice,
-            CreatedAt = animal.CreatedAt,
-            SoldAt = DateTime.UtcNow,
-            FarmId = animal.FarmId
-        };
-
-        await _soldAnimalRepository.AddAsync(soldAnimal);
-        await _soldAnimalRepository.SaveAsync();
-
-        // Animals tablosundan sil
-        _animalRepository.Delete(animal);
+        animal.IsAlive = false;
+        _animalRepository.Update(animal);
         await _animalRepository.SaveAsync();
+        await _animalRepository.ResetSequenceAsync();
 
         return new AnimalResponseDto
         {
-            Id = soldAnimal.Id,
-            Name = soldAnimal.Name,
-            Type = soldAnimal.Type,
-            Price = soldAnimal.Price,
+            Id = animal.Id,
+            Name = animal.Name,
+            Type = animal.Type,
+            Price = animal.Price,
             IsAlive = false,
             RemainingBalance = user.Balance
         };
@@ -127,8 +110,8 @@ public class AnimalService : IAnimalService
         if (farm == null)
             throw new Exception("Çiftlik bulunamadı.");
 
-        var animals = await _animalRepository.GetAnimalsByFarmIdAsync(farm.Id);
-        return animals.Select(a => new AnimalResponseDto
+        var animals = await _animalRepository.GetAllAnimalsByFarmIdAsync(farm.Id);
+        return animals.Where(a => a.IsAlive).Select(a => new AnimalResponseDto
         {
             Id = a.Id,
             Name = a.Name,

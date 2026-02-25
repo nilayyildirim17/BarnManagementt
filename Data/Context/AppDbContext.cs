@@ -12,10 +12,8 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<Farm> Farms { get; set; }
     public DbSet<Animal> Animals { get; set; }
-    public DbSet<SoldAnimal> SoldAnimals { get; set; }
     public DbSet<AnimalType> AnimalTypes { get; set; }
     public DbSet<Product> Products { get; set; }
-    public DbSet<SoldProduct> SoldProducts { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -96,7 +94,8 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Product>()
             .HasOne(p => p.Animal)
             .WithMany(a => a.Products)
-            .HasForeignKey(p => p.AnimalId);
+            .HasForeignKey(p => p.AnimalId)
+            .OnDelete(DeleteBehavior.SetNull);
 
         modelBuilder.Entity<Product>()
             .Property(p => p.SalePrice)

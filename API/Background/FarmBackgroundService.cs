@@ -43,8 +43,20 @@ public class FarmBackgroundService : BackgroundService
             var deathTime = animal.CreatedAt.AddMinutes(animal.LifetimeInMinutes);
             if (now >= deathTime)
             {
-                context.Animals.Remove(animal);
-                _logger.LogInformation("Hayvan öldü ve silindi: {AnimalId} - {AnimalName}",
+                var hasProducts = await context.Products
+                    .AnyAsync(p => p.AnimalId == animal.Id);
+
+                if (hasProducts)
+                {
+                    animal.IsAlive = false;
+                    context.Animals.Update(animal);
+                }
+                else
+                {
+                    context.Animals.Remove(animal);
+                }
+
+                _logger.LogInformation("Hayvan öldü: {AnimalId} - {AnimalName}",
                     animal.Id, animal.Name);
                 continue;
             }
@@ -54,21 +66,44 @@ public class FarmBackgroundService : BackgroundService
 
             if (now >= nextProductionTime)
             {
-                var product = new Product
+                var existingProduct = await context.Products
+                    .FirstOrDefaultAsync(p => p.AnimalId == animal.Id);
+
+                if (existingProduct != null)
                 {
-                    Name = $"{animal.Type} Ürünü",
-                    SalePrice = animal.Price * 0.1m,
-                    AnimalId = animal.Id
-                };
+                    existingProduct.Quantity += 1;
+                    context.Products.Update(existingProduct);
+                }
+                else
+                {
+                    var product = new Product
+                    {
+                        Name = $"{animal.Type} Ürünü",
+                        SalePrice = animal.Price * 0.1m,
+                        Quantity = 1,
+                        AnimalId = animal.Id
+                    };
+                    await context.Products.AddAsync(product);
+                }
 
-                await context.Products.AddAsync(product);
                 animal.LastProductionTime = now;
-
                 _logger.LogInformation("Ürün üretildi: {AnimalId} - {AnimalName}",
                     animal.Id, animal.Name);
             }
         }
 
         await context.SaveChangesAsync();
+
+        await context.Database.ExecuteSqlRawAsync(@"
+            SELECT setval(
+                pg_get_serial_sequence('""Animals""', 'Id'),
+                COALESCE((SELECT MAX(""Id"") FROM ""Animals""), 0) + 1,
+                false)");
+
+        await context.Database.ExecuteSqlRawAsync(@"
+            SELECT setval(
+                pg_get_serial_sequence('""Products""', 'Id'),
+                COALESCE((SELECT MAX(""Id"") FROM ""Products""), 0) + 1,
+                false)");
     }
 }

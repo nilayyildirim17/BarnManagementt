@@ -181,11 +181,8 @@ namespace Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AnimalId")
+                    b.Property<int?>("AnimalId")
                         .HasColumnType("integer");
-
-                    b.Property<bool>("IsSold")
-                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -193,6 +190,9 @@ namespace Data.Migrations
 
                     b.Property<DateTime>("ProducedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
 
                     b.Property<decimal>("SalePrice")
                         .HasPrecision(18, 2)
@@ -203,71 +203,6 @@ namespace Data.Migrations
                     b.HasIndex("AnimalId");
 
                     b.ToTable("Products");
-                });
-
-            modelBuilder.Entity("Entities.Models.SoldAnimal", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("FarmId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("numeric");
-
-                    b.Property<DateTime>("SoldAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<decimal>("SoldPrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("SoldAnimals");
-                });
-
-            modelBuilder.Entity("Entities.Models.SoldProduct", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("AnimalId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("ProducedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<decimal>("SalePrice")
-                        .HasColumnType("numeric");
-
-                    b.Property<DateTime>("SoldAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("SoldProducts");
                 });
 
             modelBuilder.Entity("Entities.Models.User", b =>
@@ -343,8 +278,7 @@ namespace Data.Migrations
                     b.HasOne("Entities.Models.Animal", "Animal")
                         .WithMany("Products")
                         .HasForeignKey("AnimalId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Animal");
                 });

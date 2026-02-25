@@ -53,7 +53,6 @@ public class UserController : ControllerBase
         }
     }
 
-    // Token'dan UserId okuma - tüm controller'larda kullanacağız
     private int GetUserId()
     {
         var claim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

@@ -5,9 +5,9 @@ public class Product
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public decimal SalePrice { get; set; }
-    public bool IsSold { get; set; } = false;
+    public int Quantity { get; set; } = 1;
     public DateTime ProducedAt { get; set; } = DateTime.UtcNow;
-    
-    public int AnimalId { get; set; }
-    public Animal Animal { get; set; } = null!;
+
+    public int? AnimalId { get; set; }
+    public Animal? Animal { get; set; }
 }

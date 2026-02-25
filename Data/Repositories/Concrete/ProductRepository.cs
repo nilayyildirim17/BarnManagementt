@@ -17,7 +17,18 @@ public class ProductRepository : GenericRepository<Product>, IProductRepository
             .ToListAsync();
 
     public async Task<List<Product>> GetUnsoldProductsAsync() =>
+        await _context.Products.ToListAsync();
+
+    public async Task<Product?> GetProductByAnimalIdAsync(int animalId) =>
         await _context.Products
-            .Where(p => !p.IsSold)
-            .ToListAsync();
+            .FirstOrDefaultAsync(p => p.AnimalId == animalId);
+
+    public async Task ResetSequenceAsync()
+    {
+        await _context.Database.ExecuteSqlRawAsync(@"
+        SELECT setval(
+            pg_get_serial_sequence('""Products""', 'Id'),
+            COALESCE((SELECT MAX(""Id"") FROM ""Products""), 0) + 1,
+            false)");
+    }
 }

@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Business.Services.Interfaces;
+using Entities.DTOs.Product;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,15 +20,15 @@ public class ProductController : ControllerBase
         _logger = logger;
     }
 
-    [HttpPost("sell/{productId}")]
-    public async Task<IActionResult> SellProduct(int productId)
+    [HttpPost("sell")]
+    public async Task<IActionResult> SellProduct([FromBody] SellProductDto request)
     {
         try
         {
             var userId = GetUserId();
-            var result = await _productService.SellProductAsync(userId, productId);
+            var result = await _productService.SellProductAsync(userId, request);
             _logger.LogInformation(
-                "Ürün satıldı: {UserId} - {ProductId}", userId, productId);
+                "Ürün satıldı: {UserId} - {AnimalId}", userId, request.AnimalId);
             return Ok(result);
         }
         catch (Exception ex)
