@@ -23,6 +23,8 @@ public class AnimalResponseDto
 
     [JsonIgnore]
     public DateTime LastProductionTime { get; set; }
+
     public int LifetimeInYears => LifetimeInMinutes / 10;
+    public string ProductionInterval => $"{ProductionIntervalInMinutes} dakikada bir";
     public DateTime CreatedAt { get; set; }
 }

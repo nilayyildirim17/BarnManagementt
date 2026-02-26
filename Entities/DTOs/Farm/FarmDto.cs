@@ -1,6 +1,6 @@
 namespace Entities.DTOs.Farm;
 
-public class CreateFarmDto
+public class FarmDto
 {
     public string Name { get; set; } = string.Empty;
 }

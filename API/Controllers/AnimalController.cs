@@ -21,55 +21,29 @@ public class AnimalController : ControllerBase
     }
 
     [HttpPost("buy")]
-    public async Task<IActionResult> BuyAnimal([FromBody] BuyAnimalDto request)
+    public async Task<IActionResult> BuyAnimal([FromBody] AnimalDto request)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _animalService.BuyAnimalAsync(userId, request);
-            _logger.LogInformation(
-                "Hayvan satın alındı: {UserId} - {AnimalTypeId}", userId, request.AnimalTypeId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Hayvan satın alma hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _animalService.BuyAnimalAsync(userId, request);
+        _logger.LogInformation("Hayvan satın alındı: {UserId}", userId);
+        return Ok(result);
     }
 
     [HttpPost("sell/{animalId}")]
     public async Task<IActionResult> SellAnimal(int animalId)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _animalService.SellAnimalAsync(userId, animalId);
-            _logger.LogInformation(
-                "Hayvan satıldı: {UserId} - {AnimalId}", userId, animalId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Hayvan satma hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _animalService.SellAnimalAsync(userId, animalId);
+        _logger.LogInformation("Hayvan satıldı: {UserId} - {AnimalId}", userId, animalId);
+        return Ok(result);
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetMyAnimals()
+    public async Task<IActionResult> GetMyAnimals([FromQuery] AnimalFilterDto filter)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _animalService.GetAnimalsByUserAsync(userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Hayvan listesi hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _animalService.GetAnimalsByUserAsync(userId, filter);
+        return Ok(result);
     }
 
     private int GetUserId() =>

@@ -21,53 +21,46 @@ public class FarmController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateFarm([FromBody] CreateFarmDto request)
+    public async Task<IActionResult> CreateFarm([FromBody] FarmDto request)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _farmService.CreateFarmAsync(userId, request);
-            _logger.LogInformation("Çiftlik oluşturuldu: {UserId}", userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Çiftlik oluşturma hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _farmService.CreateFarmAsync(userId, request);
+        _logger.LogInformation("Çiftlik oluşturuldu: {UserId}", userId);
+        return Ok(result);
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetMyFarm()
+    public async Task<IActionResult> GetMyFarms([FromQuery] FarmFilterDto filter)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _farmService.GetFarmByUserIdAsync(userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Çiftlik getirme hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _farmService.GetFarmsByUserAsync(userId, filter);
+        return Ok(result);
     }
 
-    [HttpPut]
-    public async Task<IActionResult> UpdateFarm([FromBody] CreateFarmDto request)
+    [HttpGet("{farmId}")]
+    public async Task<IActionResult> GetFarmById(int farmId)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _farmService.UpdateFarmAsync(userId, request);
-            _logger.LogInformation("Çiftlik güncellendi: {UserId}", userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Çiftlik güncelleme hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _farmService.GetFarmByIdAsync(userId, farmId);
+        return Ok(result);
+    }
+
+    [HttpPut("{farmId}")]
+    public async Task<IActionResult> UpdateFarm(int farmId, [FromBody] FarmDto request)
+    {
+        var userId = GetUserId();
+        var result = await _farmService.UpdateFarmAsync(userId, farmId, request);
+        _logger.LogInformation("Çiftlik güncellendi: {UserId} - {FarmId}", userId, farmId);
+        return Ok(result);
+    }
+
+    [HttpDelete("{farmId}")]
+    public async Task<IActionResult> DeleteFarm(int farmId)
+    {
+        var userId = GetUserId();
+        await _farmService.DeleteFarmAsync(userId, farmId);
+        _logger.LogInformation("Çiftlik silindi: {UserId} - {FarmId}", userId, farmId);
+        return Ok("Çiftlik silindi.");
     }
 
     private int GetUserId() =>

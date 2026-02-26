@@ -21,37 +21,20 @@ public class ProductController : ControllerBase
     }
 
     [HttpPost("sell")]
-    public async Task<IActionResult> SellProduct([FromBody] SellProductDto request)
+    public async Task<IActionResult> SellProduct([FromBody] ProductDto request)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _productService.SellProductAsync(userId, request);
-            _logger.LogInformation(
-                "Ürün satıldı: {UserId} - {AnimalId}", userId, request.AnimalId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Ürün satma hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _productService.SellProductAsync(userId, request);
+        _logger.LogInformation("Ürün satıldı: {UserId} - {AnimalId}", userId, request.AnimalId);
+        return Ok(result);
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetMyProducts()
+    public async Task<IActionResult> GetMyProducts([FromQuery] ProductFilterDto filter)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _productService.GetProductsByUserAsync(userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Ürün listesi hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _productService.GetProductsByUserAsync(userId, filter);
+        return Ok(result);
     }
 
     private int GetUserId() =>

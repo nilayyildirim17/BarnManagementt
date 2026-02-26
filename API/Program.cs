@@ -1,5 +1,6 @@
 using System.Text;
 using API.Background;
+using API.Middleware;
 using Data.Context;
 using Business.Services.Concrete;
 using Business.Services.Interfaces;
@@ -97,5 +98,8 @@ app.UseSwaggerUI();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.UseMiddleware<ExceptionMiddleware>();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Run();

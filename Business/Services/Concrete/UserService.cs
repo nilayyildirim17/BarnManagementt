@@ -29,7 +29,7 @@ public class UserService : IUserService
         };
     }
 
-    public async Task<UserResponseDto> UpdateUserAsync(int userId, UpdateUserDto request)
+    public async Task<UserResponseDto> UpdateUserAsync(int userId, UserDto request)
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)

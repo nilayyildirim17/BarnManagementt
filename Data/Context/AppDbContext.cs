@@ -31,8 +31,8 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<Farm>()
             .HasOne(f => f.User)
-            .WithOne(u => u.Farm)
-            .HasForeignKey<Farm>(f => f.UserId);
+            .WithMany(u => u.Farms)
+            .HasForeignKey(f => f.UserId);
 
         modelBuilder.Entity<Animal>()
             .HasOne(a => a.Farm)

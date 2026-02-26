@@ -23,15 +23,8 @@ public class AnimalTypeController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAllAnimalTypes()
     {
-        try
-        {
             var animalTypes = await _animalTypeRepository.GetAllAsync();
             return Ok(animalTypes);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Hayvan türleri getirme hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+      
     }
 }

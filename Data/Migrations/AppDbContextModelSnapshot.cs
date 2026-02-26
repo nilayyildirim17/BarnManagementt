@@ -167,8 +167,7 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("Farms");
                 });
@@ -265,8 +264,8 @@ namespace Data.Migrations
             modelBuilder.Entity("Entities.Models.Farm", b =>
                 {
                     b.HasOne("Entities.Models.User", "User")
-                        .WithOne("Farm")
-                        .HasForeignKey("Entities.Models.Farm", "UserId")
+                        .WithMany("Farms")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -295,7 +294,7 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Entities.Models.User", b =>
                 {
-                    b.Navigation("Farm");
+                    b.Navigation("Farms");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,5 +1,6 @@
 using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
+using Entities.DTOs.Common;
 using Entities.DTOs.Product;
 using Entities.Models;
 
@@ -24,7 +25,7 @@ public class ProductService : IProductService
         _userRepository = userRepository;
     }
 
-    public async Task<ProductResponseDto> SellProductAsync(int userId, SellProductDto request)
+    public async Task<ProductResponseDto> SellProductAsync(int userId, ProductDto request)
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
@@ -38,14 +39,17 @@ public class ProductService : IProductService
         if (request.Quantity > totalQuantity)
             throw new Exception($"Yeterli ürün yok. Mevcut: {totalQuantity}");
 
-        var farm = await _farmRepository.GetByUserIdAsync(userId);
         var firstProduct = products.First();
 
         if (firstProduct.AnimalId != null)
         {
             var animal = await _animalRepository.GetByIdAsync(firstProduct.AnimalId.Value);
-            if (animal != null && animal.FarmId != farm!.Id)
-                throw new Exception("Bu ürün size ait değil.");
+            if (animal != null)
+            {
+                var farm = await _farmRepository.GetByIdAsync(animal.FarmId);
+                if (farm == null || farm.UserId != userId)
+                    throw new Exception("Bu ürün size ait değil.");
+            }
         }
 
         user.Balance += firstProduct.SalePrice * request.Quantity;
@@ -95,34 +99,63 @@ public class ProductService : IProductService
             Quantity = totalQuantity - request.Quantity
         };
     }
-    public async Task<List<ProductResponseDto>> GetProductsByUserAsync(int userId)
+
+    public async Task<PaginatedResponseDto<ProductResponseDto>> GetProductsByUserAsync(int userId, ProductFilterDto filter)
     {
-        var farm = await _farmRepository.GetByUserIdAsync(userId);
-        if (farm == null)
-            throw new Exception("Çiftlik bulunamadı.");
+        var farms = await _farmRepository.GetFarmsByUserIdAsync(userId);
+        var allProducts = new List<ProductResponseDto>();
 
-        var allAnimals = await _animalRepository.GetAllAnimalsByFarmIdAsync(farm.Id);
-        var products = new List<ProductResponseDto>();
-
-        foreach (var animal in allAnimals)
+        foreach (var farm in farms)
         {
-            var animalProducts = await _productRepository.GetProductsByAnimalIdAsync(animal.Id);
-            var totalQuantity = animalProducts.Sum(p => p.Quantity);
+            var allAnimals = await _animalRepository.GetAllAnimalsByFarmIdAsync(farm.Id);
 
-            if (totalQuantity > 0)
+            foreach (var animal in allAnimals)
             {
-                var firstProduct = animalProducts.First();
-                products.Add(new ProductResponseDto
+                var animalProducts = await _productRepository.GetProductsByAnimalIdAsync(animal.Id);
+                var totalQuantity = animalProducts.Sum(p => p.Quantity);
+
+                if (totalQuantity > 0)
                 {
-                    AnimalId = animal.Id,
-                    AnimalName = animal.Name,
-                    ProductName = firstProduct.Name,
-                    SalePrice = firstProduct.SalePrice,
-                    Quantity = totalQuantity
-                });
+                    var firstProduct = animalProducts.First();
+                    allProducts.Add(new ProductResponseDto
+                    {
+                        AnimalId = animal.Id,
+                        AnimalName = animal.Name,
+                        ProductName = firstProduct.Name,
+                        SalePrice = firstProduct.SalePrice,
+                        Quantity = totalQuantity
+                    });
+                }
             }
         }
 
-        return products;
+        var query = allProducts.AsQueryable();
+
+        if (!string.IsNullOrEmpty(filter.AnimalName))
+            query = query.Where(p => p.AnimalName.ToLower().Contains(filter.AnimalName.ToLower()));
+
+        if (!string.IsNullOrEmpty(filter.ProductName))
+            query = query.Where(p => p.ProductName.ToLower().Contains(filter.ProductName.ToLower()));
+
+        if (filter.MinPrice.HasValue)
+            query = query.Where(p => p.SalePrice >= filter.MinPrice.Value);
+
+        if (filter.MaxPrice.HasValue)
+            query = query.Where(p => p.SalePrice <= filter.MaxPrice.Value);
+
+        var totalCount = query.Count();
+
+        var items = query
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToList();
+
+        return new PaginatedResponseDto<ProductResponseDto>
+        {
+            Items = items,
+            TotalCount = totalCount,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize
+        };
     }
 }

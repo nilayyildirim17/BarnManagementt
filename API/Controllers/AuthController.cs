@@ -18,34 +18,18 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterRequestDto request)
+    public async Task<IActionResult> Register([FromBody] RegisterDto request)
     {
-        try
-        {
-            var result = await _authService.RegisterAsync(request);
-            _logger.LogInformation("Yeni kullanıcı kaydoldu: {Email}", request.Email);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Kayıt hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var result = await _authService.RegisterAsync(request);
+        _logger.LogInformation("Kayıt olundu: {Email}", request.Email);
+        return Ok(result);
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
+    public async Task<IActionResult> Login([FromBody] LoginDto request)
     {
-        try
-        {
-            var result = await _authService.LoginAsync(request);
-            _logger.LogInformation("Kullanıcı giriş yaptı: {Email}", request.Email);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Giriş hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var result = await _authService.LoginAsync(request);
+        _logger.LogInformation("Giriş yapıldı: {Email}", request.Email);
+        return Ok(result);
     }
 }

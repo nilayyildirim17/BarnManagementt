@@ -8,6 +8,5 @@ public class User
     public string PasswordHash { get; set; } = string.Empty;
     public decimal Balance { get; set; } = 0;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-    
-    public Farm? Farm { get; set; }
+    public List<Farm> Farms { get; set; } = new();
 }

@@ -1,4 +1,4 @@
-namespace BarnManagement.Entities.DTOs.Auth;
+namespace Entities.DTOs.Auth;
 
 public class AuthResponseDto
 {

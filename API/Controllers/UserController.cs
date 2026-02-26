@@ -23,39 +23,20 @@ public class UserController : ControllerBase
     [HttpGet("me")]
     public async Task<IActionResult> GetMe()
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _userService.GetUserByIdAsync(userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Kullanıcı getirme hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _userService.GetUserByIdAsync(userId);
+        return Ok(result);
     }
 
     [HttpPut("me")]
-    public async Task<IActionResult> UpdateMe([FromBody] UpdateUserDto request)
+    public async Task<IActionResult> UpdateMe([FromBody] UserDto request)
     {
-        try
-        {
-            var userId = GetUserId();
-            var result = await _userService.UpdateUserAsync(userId, request);
-            _logger.LogInformation("Kullanıcı güncellendi: {UserId}", userId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError("Kullanıcı güncelleme hatası: {Message}", ex.Message);
-            return BadRequest(ex.Message);
-        }
+        var userId = GetUserId();
+        var result = await _userService.UpdateUserAsync(userId, request);
+        _logger.LogInformation("Kullanıcı güncellendi: {UserId}", userId);
+        return Ok(result);
     }
 
-    private int GetUserId()
-    {
-        var claim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        return int.Parse(claim!);
-    }
+    private int GetUserId() =>
+        int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value!);
 }

@@ -12,10 +12,17 @@ public class FarmRepository : GenericRepository<Farm>, IFarmRepository
     }
 
     public async Task<Farm?> GetByUserIdAsync(int userId) =>
-        await _context.Farms.FirstOrDefaultAsync(f => f.UserId == userId);
+        await _context.Farms
+            .FirstOrDefaultAsync(f => f.UserId == userId);
 
     public async Task<Farm?> GetFarmWithAnimalsAsync(int farmId) =>
         await _context.Farms
             .Include(f => f.Animals)
             .FirstOrDefaultAsync(f => f.Id == farmId);
+
+    public async Task<List<Farm>> GetFarmsByUserIdAsync(int userId) =>
+        await _context.Farms
+            .Include(f => f.Animals)
+            .Where(f => f.UserId == userId)
+            .ToListAsync();
 }

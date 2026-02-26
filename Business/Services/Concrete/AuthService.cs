@@ -1,7 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using BarnManagement.Entities.DTOs.Auth;
 using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Auth;
@@ -22,57 +21,47 @@ public class AuthService : IAuthService
         _configuration = configuration;
     }
 
-    public async Task<AuthResponseDto> RegisterAsync(RegisterRequestDto request)
+    public async Task<AuthResponseDto> RegisterAsync(RegisterDto request)
     {
         var existingUser = await _userRepository.GetByEmailAsync(request.Email);
         if (existingUser != null)
-            throw new Exception("Bu email zaten kullanılıyor.");
+            throw new Exception("Bu email zaten kayıtlı.");
 
         var user = new User
         {
             Username = request.Username,
             Email = request.Email,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-            Balance = 1000 // Başlangıç bakiyesi
+            Balance = 1000
         };
 
         await _userRepository.AddAsync(user);
         await _userRepository.SaveAsync();
 
-        var token = GenerateJwtToken(user);
         return new AuthResponseDto
         {
-            Token = token,
+            Token = GenerateToken(user),
             Username = user.Username,
             Balance = user.Balance
         };
     }
 
-    public async Task<AuthResponseDto> LoginAsync(LoginRequestDto request)
+    public async Task<AuthResponseDto> LoginAsync(LoginDto request)
     {
         var user = await _userRepository.GetByEmailAsync(request.Email);
-        if (user == null)
-            throw new Exception("Kullanıcı bulunamadı.");
+        if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+            throw new Exception("Email veya şifre hatalı.");
 
-        if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
-            throw new Exception("Şifre yanlış.");
-
-        var token = GenerateJwtToken(user);
         return new AuthResponseDto
         {
-            Token = token,
+            Token = GenerateToken(user),
             Username = user.Username,
             Balance = user.Balance
         };
     }
 
-    private string GenerateJwtToken(User user)
+    private string GenerateToken(User user)
     {
-        var key = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
-        
-        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -80,13 +69,16 @@ public class AuthService : IAuthService
             new Claim(ClaimTypes.Name, user.Username)
         };
 
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
         var token = new JwtSecurityToken(
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
             expires: DateTime.UtcNow.AddDays(7),
-            signingCredentials: credentials
-        );
+            signingCredentials: creds);
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }

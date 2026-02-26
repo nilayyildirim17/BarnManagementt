@@ -1,6 +1,7 @@
 using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Animal;
+using Entities.DTOs.Common;
 using Entities.Models;
 
 namespace Business.Services.Concrete;
@@ -24,7 +25,7 @@ public class AnimalService : IAnimalService
         _animalTypeRepository = animalTypeRepository;
     }
 
-    public async Task<AnimalResponseDto> BuyAnimalAsync(int userId, BuyAnimalDto request)
+    public async Task<AnimalResponseDto> BuyAnimalAsync(int userId, AnimalDto request)
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
@@ -37,9 +38,9 @@ public class AnimalService : IAnimalService
         if (user.Balance < animalType.Price)
             throw new Exception("Yetersiz bakiye.");
 
-        var farm = await _farmRepository.GetByUserIdAsync(userId);
-        if (farm == null)
-            throw new Exception("Önce bir çiftlik oluşturun.");
+        var farm = await _farmRepository.GetByIdAsync(request.FarmId);
+        if (farm == null || farm.UserId != userId)
+            throw new Exception("Çiftlik bulunamadı.");
 
         user.Balance -= animalType.Price;
         _userRepository.Update(user);
@@ -75,13 +76,13 @@ public class AnimalService : IAnimalService
 
     public async Task<AnimalResponseDto> SellAnimalAsync(int userId, int animalId)
     {
-        var farm = await _farmRepository.GetByUserIdAsync(userId);
-        if (farm == null)
-            throw new Exception("Çiftlik bulunamadı.");
-
         var animal = await _animalRepository.GetByIdAsync(animalId);
-        if (animal == null || animal.FarmId != farm.Id)
+        if (animal == null)
             throw new Exception("Hayvan bulunamadı.");
+
+        var farm = await _farmRepository.GetByIdAsync(animal.FarmId);
+        if (farm == null || farm.UserId != userId)
+            throw new Exception("Bu hayvan size ait değil.");
 
         var user = await _userRepository.GetByIdAsync(userId);
         var soldPrice = animal.Price / 2;
@@ -104,25 +105,60 @@ public class AnimalService : IAnimalService
         };
     }
 
-    public async Task<List<AnimalResponseDto>> GetAnimalsByUserAsync(int userId)
+    public async Task<PaginatedResponseDto<AnimalResponseDto>> GetAnimalsByUserAsync(int userId, AnimalFilterDto filter)
     {
-        var farm = await _farmRepository.GetByUserIdAsync(userId);
-        if (farm == null)
-            throw new Exception("Çiftlik bulunamadı.");
+        var farms = await _farmRepository.GetFarmsByUserIdAsync(userId);
+        var allAnimals = new List<Animal>();
 
-        var animals = await _animalRepository.GetAllAnimalsByFarmIdAsync(farm.Id);
-        return animals.Where(a => a.IsAlive).Select(a => new AnimalResponseDto
+        foreach (var farm in farms)
         {
-            Id = a.Id,
-            Name = a.Name,
-            Type = a.Type,
-            Price = a.Price,
-            IsAlive = a.IsAlive,
-            LifetimeInMinutes = a.LifetimeInMinutes,
-            ProductionIntervalInMinutes = a.ProductionIntervalInMinutes,
-            CreatedAt = a.CreatedAt,
-            LastProductionTime = a.LastProductionTime,
-            RemainingBalance = 0
-        }).ToList();
+            // FarmId filtresi varsa sadece o çiftliği getir
+            if (filter.FarmId.HasValue && farm.Id != filter.FarmId.Value)
+                continue;
+
+            var animals = await _animalRepository.GetAllAnimalsByFarmIdAsync(farm.Id);
+            allAnimals.AddRange(animals);
+        }
+
+        var query = allAnimals.Where(a => a.IsAlive).AsQueryable();
+
+        if (!string.IsNullOrEmpty(filter.Name))
+            query = query.Where(a => a.Name.ToLower().Contains(filter.Name.ToLower()));
+
+        if (!string.IsNullOrEmpty(filter.Type))
+            query = query.Where(a => a.Type.ToLower().Contains(filter.Type.ToLower()));
+
+        if (filter.MinPrice.HasValue)
+            query = query.Where(a => a.Price >= filter.MinPrice.Value);
+
+        if (filter.MaxPrice.HasValue)
+            query = query.Where(a => a.Price <= filter.MaxPrice.Value);
+
+        var totalCount = query.Count();
+
+        var items = query
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .Select(a => new AnimalResponseDto
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Type = a.Type,
+                Price = a.Price,
+                IsAlive = a.IsAlive,
+                LifetimeInMinutes = a.LifetimeInMinutes,
+                ProductionIntervalInMinutes = a.ProductionIntervalInMinutes,
+                CreatedAt = a.CreatedAt,
+                LastProductionTime = a.LastProductionTime,
+                RemainingBalance = 0
+            }).ToList();
+
+        return new PaginatedResponseDto<AnimalResponseDto>
+        {
+            Items = items,
+            TotalCount = totalCount,
+            PageNumber = filter.PageNumber,
+            PageSize = filter.PageSize
+        };
     }
 }
