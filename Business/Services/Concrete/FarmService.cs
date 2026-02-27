@@ -2,6 +2,7 @@ using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Common;
 using Entities.DTOs.Farm;
+using Entities.Exceptions;
 using Entities.Models;
 
 namespace Business.Services.Concrete;
@@ -44,12 +45,6 @@ public class FarmService : IFarmService
         if (!string.IsNullOrEmpty(filter.Name))
             query = query.Where(f => f.Name.ToLower().Contains(filter.Name.ToLower()));
 
-        if (filter.CreatedAfter.HasValue)
-            query = query.Where(f => f.CreatedAt >= filter.CreatedAfter.Value);
-
-        if (filter.CreatedBefore.HasValue)
-            query = query.Where(f => f.CreatedAt <= filter.CreatedBefore.Value);
-
         var totalCount = query.Count();
 
         var items = query
@@ -76,7 +71,7 @@ public class FarmService : IFarmService
     {
         var farm = await _farmRepository.GetFarmWithAnimalsAsync(farmId);
         if (farm == null || farm.UserId != userId)
-            throw new Exception("Çiftlik bulunamadı.");
+            throw NotFoundException.Farm();
 
         return new FarmResponseDto
         {
@@ -91,7 +86,7 @@ public class FarmService : IFarmService
     {
         var farm = await _farmRepository.GetByIdAsync(farmId);
         if (farm == null || farm.UserId != userId)
-            throw new Exception("Çiftlik bulunamadı.");
+            throw NotFoundException.Farm();
 
         farm.Name = request.Name;
         _farmRepository.Update(farm);
@@ -109,7 +104,7 @@ public class FarmService : IFarmService
     {
         var farm = await _farmRepository.GetByIdAsync(farmId);
         if (farm == null || farm.UserId != userId)
-            throw new Exception("Çiftlik bulunamadı.");
+            throw NotFoundException.Farm();
 
         _farmRepository.Delete(farm);
         await _farmRepository.SaveAsync();

@@ -2,7 +2,9 @@ using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Common;
 using Entities.DTOs.Product;
+using Entities.Exceptions;
 using Entities.Models;
+
 
 namespace Business.Services.Concrete;
 
@@ -29,15 +31,15 @@ public class ProductService : IProductService
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
-            throw new Exception("Kullanıcı bulunamadı.");
+            throw NotFoundException.User();
 
         var products = await _productRepository.GetProductsByAnimalIdAsync(request.AnimalId);
         if (products == null || !products.Any())
-            throw new Exception("Bu hayvana ait ürün bulunamadı.");
+            throw NotFoundException.Product();
 
         var totalQuantity = products.Sum(p => p.Quantity);
         if (request.Quantity > totalQuantity)
-            throw new Exception($"Yeterli ürün yok. Mevcut: {totalQuantity}");
+            throw BadRequestException.InsufficientProduct(totalQuantity);
 
         var firstProduct = products.First();
 
@@ -48,7 +50,7 @@ public class ProductService : IProductService
             {
                 var farm = await _farmRepository.GetByIdAsync(animal.FarmId);
                 if (farm == null || farm.UserId != userId)
-                    throw new Exception("Bu ürün size ait değil.");
+                    throw UnauthorizedException.Product();
             }
         }
 

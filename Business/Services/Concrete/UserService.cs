@@ -1,6 +1,7 @@
 using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.User;
+using Entities.Exceptions;
 
 namespace Business.Services.Concrete;
 
@@ -17,7 +18,7 @@ public class UserService : IUserService
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
-            throw new Exception("Kullanıcı bulunamadı.");
+            throw NotFoundException.User();
 
         return new UserResponseDto
         {
@@ -33,7 +34,7 @@ public class UserService : IUserService
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
-            throw new Exception("Kullanıcı bulunamadı.");
+            throw NotFoundException.User();
 
         user.Username = request.Username;
         user.Email = request.Email;

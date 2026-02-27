@@ -4,6 +4,7 @@ using System.Text;
 using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Auth;
+using Entities.Exceptions;
 using Entities.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -25,7 +26,7 @@ public class AuthService : IAuthService
     {
         var existingUser = await _userRepository.GetByEmailAsync(request.Email);
         if (existingUser != null)
-            throw new Exception("Bu email zaten kayıtlı.");
+            throw BadRequestException.EmailAlreadyExists();
 
         var user = new User
         {
@@ -50,7 +51,7 @@ public class AuthService : IAuthService
     {
         var user = await _userRepository.GetByEmailAsync(request.Email);
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
-            throw new Exception("Email veya şifre hatalı.");
+            throw BadRequestException.InvalidCredentials();
 
         return new AuthResponseDto
         {

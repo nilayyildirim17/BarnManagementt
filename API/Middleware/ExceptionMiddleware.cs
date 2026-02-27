@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Entities.Exceptions;
 
 namespace API.Middleware;
 
@@ -34,30 +35,10 @@ public class ExceptionMiddleware
 
         var (statusCode, message) = ex switch
         {
-            // 401 - Yetkisiz erişim
-            UnauthorizedAccessException => (
-                HttpStatusCode.Unauthorized,
-                "Bu işlem için yetkiniz yok."),
-
-            // 404 - Bulunamadı
-            KeyNotFoundException => (
-                HttpStatusCode.NotFound,
-                ex.Message),
-
-            // 400 - Geçersiz istek (bizim fırlattığımız hatalar)
-            ArgumentException => (
-                HttpStatusCode.BadRequest,
-                ex.Message),
-
-            // Veritabanı hataları
-            InvalidOperationException => (
-                HttpStatusCode.BadRequest,
-                ex.InnerException?.Message ?? ex.Message),
-
-            // Diğer tüm hatalar
-            _ => (
-                HttpStatusCode.BadRequest,
-                ex.InnerException?.Message ?? ex.Message)
+            UnauthorizedException => (HttpStatusCode.Unauthorized, ex.Message),
+            NotFoundException => (HttpStatusCode.NotFound, ex.Message),
+            BadRequestException => (HttpStatusCode.BadRequest, ex.Message),
+            _ => (HttpStatusCode.InternalServerError, "Bir hata oluştu.")
         };
 
         context.Response.StatusCode = (int)statusCode;

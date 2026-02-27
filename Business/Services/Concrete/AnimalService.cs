@@ -2,6 +2,7 @@ using Business.Services.Interfaces;
 using Data.Repositories.Interfaces;
 using Entities.DTOs.Animal;
 using Entities.DTOs.Common;
+using Entities.Exceptions;
 using Entities.Models;
 
 namespace Business.Services.Concrete;
@@ -29,18 +30,18 @@ public class AnimalService : IAnimalService
     {
         var user = await _userRepository.GetByIdAsync(userId);
         if (user == null)
-            throw new Exception("Kullanıcı bulunamadı.");
+            throw NotFoundException.User();
 
         var animalType = await _animalTypeRepository.GetByIdAsync(request.AnimalTypeId);
         if (animalType == null)
-            throw new Exception("Hayvan türü bulunamadı.");
+            throw NotFoundException.AnimalType();
 
         if (user.Balance < animalType.Price)
-            throw new Exception("Yetersiz bakiye.");
+            throw BadRequestException.InsufficientBalance();
 
         var farm = await _farmRepository.GetByIdAsync(request.FarmId);
         if (farm == null || farm.UserId != userId)
-            throw new Exception("Çiftlik bulunamadı.");
+            throw NotFoundException.Farm();
 
         user.Balance -= animalType.Price;
         _userRepository.Update(user);
@@ -78,11 +79,11 @@ public class AnimalService : IAnimalService
     {
         var animal = await _animalRepository.GetByIdAsync(animalId);
         if (animal == null)
-            throw new Exception("Hayvan bulunamadı.");
+            throw NotFoundException.Animal();
 
         var farm = await _farmRepository.GetByIdAsync(animal.FarmId);
         if (farm == null || farm.UserId != userId)
-            throw new Exception("Bu hayvan size ait değil.");
+            throw UnauthorizedException.Animal();
 
         var user = await _userRepository.GetByIdAsync(userId);
         var soldPrice = animal.Price / 2;
@@ -112,7 +113,6 @@ public class AnimalService : IAnimalService
 
         foreach (var farm in farms)
         {
-            // FarmId filtresi varsa sadece o çiftliği getir
             if (filter.FarmId.HasValue && farm.Id != filter.FarmId.Value)
                 continue;
 
