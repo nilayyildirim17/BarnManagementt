@@ -1,0 +1,1598 @@
+2026-03-04 09:25:53.976 +03:00 [INF] User profile is available. Using '/Users/nilayyildirim/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+2026-03-04 09:25:54.010 +03:00 [INF] Background Service başladı.
+2026-03-04 09:25:54.693 +03:00 [INF] Now listening on: http://localhost:5208
+2026-03-04 09:25:54.694 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-04 09:25:54.694 +03:00 [INF] Hosting environment: Development
+2026-03-04 09:25:54.694 +03:00 [INF] Content root path: /Users/nilayyildirim/RiderProjects/BarnManagementt/API
+2026-03-04 09:25:55.740 +03:00 [INF] Executed DbCommand (96ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:25:55.744 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger - null null
+2026-03-04 09:25:55.771 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger - 301 0 null 28.4072ms
+2026-03-04 09:25:55.780 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger/index.html - null null
+2026-03-04 09:25:55.819 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger/index.html - 200 null text/html;charset=utf-8 39.3724ms
+2026-03-04 09:25:55.895 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.902 +03:00 [INF] Hayvan öldü: 24 - koyun
+2026-03-04 09:25:55.905 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.905 +03:00 [INF] Hayvan öldü: 25 - koyun
+2026-03-04 09:25:55.906 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.906 +03:00 [INF] Hayvan öldü: 31 - koyun
+2026-03-04 09:25:55.907 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.907 +03:00 [INF] Hayvan öldü: 20 - inek
+2026-03-04 09:25:55.907 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.907 +03:00 [INF] Hayvan öldü: 21 - inek
+2026-03-04 09:25:55.918 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__animal_Id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Products" AS p
+    WHERE p."AnimalId" = @__animal_Id_0)
+2026-03-04 09:25:55.918 +03:00 [INF] Hayvan öldü: 29 - inek
+2026-03-04 09:25:56.007 +03:00 [INF] Executed DbCommand (19ms) [Parameters=[@p10='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?' (DbType = Boolean), @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?', @p7='?' (DbType = Decimal), @p8='?' (DbType = Int32), @p9='?', @p21='?' (DbType = Int32), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime), @p13='?' (DbType = Int32), @p14='?' (DbType = Boolean), @p15='?' (DbType = DateTime), @p16='?' (DbType = Int32), @p17='?', @p18='?' (DbType = Decimal), @p19='?' (DbType = Int32), @p20='?', @p32='?' (DbType = Int32), @p22='?' (DbType = Int32), @p23='?' (DbType = DateTime), @p24='?' (DbType = Int32), @p25='?' (DbType = Boolean), @p26='?' (DbType = DateTime), @p27='?' (DbType = Int32), @p28='?', @p29='?' (DbType = Decimal), @p30='?' (DbType = Int32), @p31='?', @p43='?' (DbType = Int32), @p33='?' (DbType = Int32), @p34='?' (DbType = DateTime), @p35='?' (DbType = Int32), @p36='?' (DbType = Boolean), @p37='?' (DbType = DateTime), @p38='?' (DbType = Int32), @p39='?', @p40='?' (DbType = Decimal), @p41='?' (DbType = Int32), @p42='?', @p54='?' (DbType = Int32), @p44='?' (DbType = Int32), @p45='?' (DbType = DateTime), @p46='?' (DbType = Int32), @p47='?' (DbType = Boolean), @p48='?' (DbType = DateTime), @p49='?' (DbType = Int32), @p50='?', @p51='?' (DbType = Decimal), @p52='?' (DbType = Int32), @p53='?', @p65='?' (DbType = Int32), @p55='?' (DbType = Int32), @p56='?' (DbType = DateTime), @p57='?' (DbType = Int32), @p58='?' (DbType = Boolean), @p59='?' (DbType = DateTime), @p60='?' (DbType = Int32), @p61='?', @p62='?' (DbType = Decimal), @p63='?' (DbType = Int32), @p64='?'], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Animals" SET "AnimalTypeId" = @p0, "CreatedAt" = @p1, "FarmId" = @p2, "IsAlive" = @p3, "LastProductionTime" = @p4, "LifetimeInMinutes" = @p5, "Name" = @p6, "Price" = @p7, "ProductionIntervalInMinutes" = @p8, "Type" = @p9
+WHERE "Id" = @p10;
+UPDATE "Animals" SET "AnimalTypeId" = @p11, "CreatedAt" = @p12, "FarmId" = @p13, "IsAlive" = @p14, "LastProductionTime" = @p15, "LifetimeInMinutes" = @p16, "Name" = @p17, "Price" = @p18, "ProductionIntervalInMinutes" = @p19, "Type" = @p20
+WHERE "Id" = @p21;
+UPDATE "Animals" SET "AnimalTypeId" = @p22, "CreatedAt" = @p23, "FarmId" = @p24, "IsAlive" = @p25, "LastProductionTime" = @p26, "LifetimeInMinutes" = @p27, "Name" = @p28, "Price" = @p29, "ProductionIntervalInMinutes" = @p30, "Type" = @p31
+WHERE "Id" = @p32;
+UPDATE "Animals" SET "AnimalTypeId" = @p33, "CreatedAt" = @p34, "FarmId" = @p35, "IsAlive" = @p36, "LastProductionTime" = @p37, "LifetimeInMinutes" = @p38, "Name" = @p39, "Price" = @p40, "ProductionIntervalInMinutes" = @p41, "Type" = @p42
+WHERE "Id" = @p43;
+UPDATE "Animals" SET "AnimalTypeId" = @p44, "CreatedAt" = @p45, "FarmId" = @p46, "IsAlive" = @p47, "LastProductionTime" = @p48, "LifetimeInMinutes" = @p49, "Name" = @p50, "Price" = @p51, "ProductionIntervalInMinutes" = @p52, "Type" = @p53
+WHERE "Id" = @p54;
+UPDATE "Animals" SET "AnimalTypeId" = @p55, "CreatedAt" = @p56, "FarmId" = @p57, "IsAlive" = @p58, "LastProductionTime" = @p59, "LifetimeInMinutes" = @p60, "Name" = @p61, "Price" = @p62, "ProductionIntervalInMinutes" = @p63, "Type" = @p64
+WHERE "Id" = @p65;
+2026-03-04 09:25:56.096 +03:00 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:25:56.098 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:25:56.179 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui.css - null null
+2026-03-04 09:25:56.181 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui-bundle.js - null null
+2026-03-04 09:25:56.181 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui-standalone-preset.js - null null
+2026-03-04 09:25:56.197 +03:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2026-03-04 09:25:56.197 +03:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2026-03-04 09:25:56.197 +03:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2026-03-04 09:25:56.198 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui.css - 200 143943 text/css 19.0705ms
+2026-03-04 09:25:56.198 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui-standalone-preset.js - 200 339486 text/javascript 16.894ms
+2026-03-04 09:25:56.198 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger/swagger-ui-bundle.js - 200 1096145 text/javascript 17.3185ms
+2026-03-04 09:25:56.336 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/swagger/v1/swagger.json - null null
+2026-03-04 09:25:56.380 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 43.8478ms
+2026-03-04 09:26:20.074 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 45
+2026-03-04 09:26:20.138 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:26:20.152 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:26:20.178 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:26:20.195 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:26:20.441 +03:00 [INF] Giriş yapıldı: userr
+2026-03-04 09:26:20.444 +03:00 [INF] Executed action method API.Controllers.AuthController.Login (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 263.9463ms.
+2026-03-04 09:26:20.447 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Auth.AuthResponseDto'.
+2026-03-04 09:26:20.456 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 301.1659ms
+2026-03-04 09:26:20.456 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:26:20.461 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 200 null application/json; charset=utf-8 388.2395ms
+2026-03-04 09:26:26.132 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:26:26.138 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:26:26.138 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:26:43.585 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/Animal - null null
+2026-03-04 09:26:43.649 +03:00 [INF] Executing endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:26:43.654 +03:00 [INF] Route matched with {action = "GetMyAnimals", controller = "Animal"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAnimals(Entities.DTOs.Animal.AnimalFilterDto) on controller API.Controllers.AnimalController (API).
+2026-03-04 09:26:43.660 +03:00 [INF] Executing action method API.Controllers.AnimalController.GetMyAnimals (API) - Validation state: "Valid"
+2026-03-04 09:26:43.723 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."Name", f."UserId", a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Farms" AS f
+LEFT JOIN "Animals" AS a ON f."Id" = a."FarmId"
+WHERE f."UserId" = @__userId_0
+ORDER BY f."Id"
+2026-03-04 09:26:43.735 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:26:43.736 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:26:43.737 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:26:43.740 +03:00 [INF] Executed action method API.Controllers.AnimalController.GetMyAnimals (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 80.4372ms.
+2026-03-04 09:26:43.740 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Common.PaginatedResponseDto`1[[Entities.DTOs.Animal.AnimalResponseDto, Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-04 09:26:43.748 +03:00 [INF] Executed action API.Controllers.AnimalController.GetMyAnimals (API) in 93.2211ms
+2026-03-04 09:26:43.748 +03:00 [INF] Executed endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:26:43.748 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/Animal - 200 null application/json; charset=utf-8 168.0987ms
+2026-03-04 09:26:55.375 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Farm - application/json 22
+2026-03-04 09:26:55.383 +03:00 [INF] Executing endpoint 'API.Controllers.FarmController.CreateFarm (API)'
+2026-03-04 09:26:55.387 +03:00 [INF] Route matched with {action = "CreateFarm", controller = "Farm"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateFarm(Entities.DTOs.Farm.FarmDto) on controller API.Controllers.FarmController (API).
+2026-03-04 09:26:55.393 +03:00 [INF] Executing action method API.Controllers.FarmController.CreateFarm (API) - Validation state: "Valid"
+2026-03-04 09:26:55.439 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?', @p2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Farms" ("CreatedAt", "Name", "UserId")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2026-03-04 09:26:55.448 +03:00 [INF] Çiftlik oluşturuldu: 7
+2026-03-04 09:26:55.448 +03:00 [INF] Executed action method API.Controllers.FarmController.CreateFarm (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 54.7785ms.
+2026-03-04 09:26:55.448 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Farm.FarmResponseDto'.
+2026-03-04 09:26:55.450 +03:00 [INF] Executed action API.Controllers.FarmController.CreateFarm (API) in 62.5919ms
+2026-03-04 09:26:55.450 +03:00 [INF] Executed endpoint 'API.Controllers.FarmController.CreateFarm (API)'
+2026-03-04 09:26:55.450 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Farm - 200 null application/json; charset=utf-8 75.5408ms
+2026-03-04 09:26:56.145 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:26:56.158 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:26:56.159 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:27:04.396 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Product/sell - application/json 36
+2026-03-04 09:27:04.402 +03:00 [INF] Executing endpoint 'API.Controllers.ProductController.SellProduct (API)'
+2026-03-04 09:27:04.413 +03:00 [INF] Route matched with {action = "SellProduct", controller = "Product"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] SellProduct(Entities.DTOs.Product.ProductDto) on controller API.Controllers.ProductController (API).
+2026-03-04 09:27:04.429 +03:00 [INF] Executing action method API.Controllers.ProductController.SellProduct (API) - Validation state: "Valid"
+2026-03-04 09:27:04.452 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Id" = @__p_0
+LIMIT 1
+2026-03-04 09:27:04.458 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:04.461 +03:00 [INF] Executed action API.Controllers.ProductController.SellProduct (API) in 47.1669ms
+2026-03-04 09:27:04.461 +03:00 [INF] Executed endpoint 'API.Controllers.ProductController.SellProduct (API)'
+2026-03-04 09:27:04.461 +03:00 [ERR] Hata oluştu: Bu hayvana ait ürün bulunamadı.
+2026-03-04 09:27:04.462 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:27:04.467 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Product/sell - 404 null application/json 75.2287ms
+2026-03-04 09:27:11.946 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/Product - null null
+2026-03-04 09:27:11.952 +03:00 [INF] Executing endpoint 'API.Controllers.ProductController.GetMyProducts (API)'
+2026-03-04 09:27:11.955 +03:00 [INF] Route matched with {action = "GetMyProducts", controller = "Product"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyProducts(Entities.DTOs.Product.ProductFilterDto) on controller API.Controllers.ProductController (API).
+2026-03-04 09:27:11.957 +03:00 [INF] Executing action method API.Controllers.ProductController.GetMyProducts (API) - Validation state: "Valid"
+2026-03-04 09:27:11.965 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."Name", f."UserId", a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Farms" AS f
+LEFT JOIN "Animals" AS a ON f."Id" = a."FarmId"
+WHERE f."UserId" = @__userId_0
+ORDER BY f."Id"
+2026-03-04 09:27:11.967 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:27:11.968 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.977 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.978 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.979 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.979 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:27:11.980 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.980 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.981 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.981 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.982 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.982 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.983 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:27:11.983 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.984 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.985 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.985 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.985 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.986 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:27:11.986 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:27:11.987 +03:00 [INF] Executed action method API.Controllers.ProductController.GetMyProducts (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 30.6054ms.
+2026-03-04 09:27:11.987 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Common.PaginatedResponseDto`1[[Entities.DTOs.Product.ProductResponseDto, Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-04 09:27:11.990 +03:00 [INF] Executed action API.Controllers.ProductController.GetMyProducts (API) in 34.574ms
+2026-03-04 09:27:11.990 +03:00 [INF] Executed endpoint 'API.Controllers.ProductController.GetMyProducts (API)'
+2026-03-04 09:27:11.990 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/Product - 200 null application/json; charset=utf-8 43.2634ms
+2026-03-04 09:27:26.169 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:27:26.178 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:27:26.180 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:27:56.229 +03:00 [INF] Executed DbCommand (25ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:27:56.279 +03:00 [INF] Executed DbCommand (49ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:27:56.282 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:28:22.996 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 46
+2026-03-04 09:28:23.008 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:23.013 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:23.026 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:23.035 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:23.263 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 249.7055ms
+2026-03-04 09:28:23.264 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:23.264 +03:00 [ERR] Hata oluştu: Email veya şifre hatalı.
+2026-03-04 09:28:23.264 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:28:23.266 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 400 null application/json 270.3425ms
+2026-03-04 09:28:26.293 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:28:26.304 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:28:26.310 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:28:29.208 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 47
+2026-03-04 09:28:29.208 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:29.209 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:29.219 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:29.224 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:29.381 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 171.9285ms
+2026-03-04 09:28:29.381 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:29.381 +03:00 [ERR] Hata oluştu: Email veya şifre hatalı.
+2026-03-04 09:28:29.381 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:28:29.381 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 400 null application/json 173.4481ms
+2026-03-04 09:28:35.229 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 46
+2026-03-04 09:28:35.231 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:35.236 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:35.238 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:35.239 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:35.401 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 165.0002ms
+2026-03-04 09:28:35.401 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:35.401 +03:00 [ERR] Hata oluştu: Email veya şifre hatalı.
+2026-03-04 09:28:35.401 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:28:35.401 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 400 null application/json 172.2663ms
+2026-03-04 09:28:41.195 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 47
+2026-03-04 09:28:41.196 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:41.197 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:41.198 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:41.200 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:41.362 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 165.0867ms
+2026-03-04 09:28:41.362 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:41.363 +03:00 [ERR] Hata oluştu: Email veya şifre hatalı.
+2026-03-04 09:28:41.363 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:28:41.363 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 400 null application/json 168.3089ms
+2026-03-04 09:28:47.709 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 43
+2026-03-04 09:28:47.710 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:47.710 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:47.714 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:47.721 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:47.879 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 168.4397ms
+2026-03-04 09:28:47.879 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:47.879 +03:00 [ERR] Hata oluştu: Email veya şifre hatalı.
+2026-03-04 09:28:47.879 +03:00 [ERR] Inner Exception: null
+2026-03-04 09:28:47.879 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 400 null application/json 170.367ms
+2026-03-04 09:28:56.217 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/api/Auth/login - application/json 45
+2026-03-04 09:28:56.218 +03:00 [INF] Executing endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:56.218 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(Entities.DTOs.Auth.LoginDto) on controller API.Controllers.AuthController (API).
+2026-03-04 09:28:56.223 +03:00 [INF] Executing action method API.Controllers.AuthController.Login (API) - Validation state: "Valid"
+2026-03-04 09:28:56.228 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."Balance", u."CreatedAt", u."Email", u."PasswordHash", u."Username"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-03-04 09:28:56.313 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:28:56.314 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:28:56.315 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:28:56.389 +03:00 [INF] Giriş yapıldı: string
+2026-03-04 09:28:56.389 +03:00 [INF] Executed action method API.Controllers.AuthController.Login (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 166.4546ms.
+2026-03-04 09:28:56.390 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Auth.AuthResponseDto'.
+2026-03-04 09:28:56.390 +03:00 [INF] Executed action API.Controllers.AuthController.Login (API) in 171.6222ms
+2026-03-04 09:28:56.390 +03:00 [INF] Executed endpoint 'API.Controllers.AuthController.Login (API)'
+2026-03-04 09:28:56.390 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/api/Auth/login - 200 null application/json; charset=utf-8 172.9062ms
+2026-03-04 09:29:16.575 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/Animal - null null
+2026-03-04 09:29:16.587 +03:00 [INF] Executing endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:29:16.587 +03:00 [INF] Route matched with {action = "GetMyAnimals", controller = "Animal"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAnimals(Entities.DTOs.Animal.AnimalFilterDto) on controller API.Controllers.AnimalController (API).
+2026-03-04 09:29:16.602 +03:00 [INF] Executing action method API.Controllers.AnimalController.GetMyAnimals (API) - Validation state: "Valid"
+2026-03-04 09:29:16.612 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."Name", f."UserId", a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Farms" AS f
+LEFT JOIN "Animals" AS a ON f."Id" = a."FarmId"
+WHERE f."UserId" = @__userId_0
+ORDER BY f."Id"
+2026-03-04 09:29:16.615 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:29:16.615 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:29:16.622 +03:00 [INF] Executed action method API.Controllers.AnimalController.GetMyAnimals (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 18.4806ms.
+2026-03-04 09:29:16.622 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Common.PaginatedResponseDto`1[[Entities.DTOs.Animal.AnimalResponseDto, Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-04 09:29:16.625 +03:00 [INF] Executed action API.Controllers.AnimalController.GetMyAnimals (API) in 37.0045ms
+2026-03-04 09:29:16.625 +03:00 [INF] Executed endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:29:16.627 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/Animal - 200 null application/json; charset=utf-8 52.3925ms
+2026-03-04 09:29:19.412 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/Animal - null null
+2026-03-04 09:29:19.413 +03:00 [INF] Executing endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:29:19.413 +03:00 [INF] Route matched with {action = "GetMyAnimals", controller = "Animal"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAnimals(Entities.DTOs.Animal.AnimalFilterDto) on controller API.Controllers.AnimalController (API).
+2026-03-04 09:29:19.422 +03:00 [INF] Executing action method API.Controllers.AnimalController.GetMyAnimals (API) - Validation state: "Valid"
+2026-03-04 09:29:19.425 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."Name", f."UserId", a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Farms" AS f
+LEFT JOIN "Animals" AS a ON f."Id" = a."FarmId"
+WHERE f."UserId" = @__userId_0
+ORDER BY f."Id"
+2026-03-04 09:29:19.428 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:29:19.432 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:29:19.434 +03:00 [INF] Executed action method API.Controllers.AnimalController.GetMyAnimals (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 11.7146ms.
+2026-03-04 09:29:19.434 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Common.PaginatedResponseDto`1[[Entities.DTOs.Animal.AnimalResponseDto, Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-04 09:29:19.434 +03:00 [INF] Executed action API.Controllers.AnimalController.GetMyAnimals (API) in 20.6225ms
+2026-03-04 09:29:19.434 +03:00 [INF] Executed endpoint 'API.Controllers.AnimalController.GetMyAnimals (API)'
+2026-03-04 09:29:19.434 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/Animal - 200 null application/json; charset=utf-8 22.587ms
+2026-03-04 09:29:26.324 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:29:26.333 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:29:26.335 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:29:56.381 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:29:56.406 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:29:56.408 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:30:26.424 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:30:26.433 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:30:26.435 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:30:56.582 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:30:56.600 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:30:56.637 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:31:26.661 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:31:26.678 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:31:26.679 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:31:56.804 +03:00 [INF] Executed DbCommand (108ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:31:56.835 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:31:56.836 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:32:26.930 +03:00 [INF] Executed DbCommand (52ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:32:26.943 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:32:26.944 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:32:59.146 +03:00 [INF] Executed DbCommand (2,180ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:32:59.775 +03:00 [INF] Executed DbCommand (626ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:32:59.779 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:33:29.808 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:33:29.824 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:33:29.825 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:33:59.893 +03:00 [INF] Executed DbCommand (42ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:33:59.903 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:33:59.931 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:34:29.957 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:34:29.966 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:34:29.967 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:34:59.973 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:34:59.989 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:34:59.990 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:35:29.999 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:35:30.003 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:35:30.004 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:36:00.058 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:36:00.082 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:36:00.083 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:36:30.090 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:36:30.094 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:36:30.095 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:37:00.110 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:37:00.118 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:37:00.119 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:37:30.125 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:37:30.128 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:37:30.129 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:38:00.149 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:38:00.153 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:38:00.154 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:38:30.158 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:38:30.160 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:38:30.162 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:39:00.166 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:39:00.171 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:39:00.173 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:39:30.181 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:39:30.184 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:39:30.185 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:40:00.190 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:40:00.196 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:40:00.196 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:40:30.203 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:40:30.207 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:40:30.209 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:41:00.238 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:41:00.251 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:41:00.257 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:41:30.261 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:41:30.266 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:41:30.266 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:42:00.273 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:42:00.276 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:42:00.279 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:42:30.290 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:42:30.296 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:42:30.297 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:43:00.301 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:43:00.303 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:43:00.304 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:43:30.311 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:43:30.314 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:43:30.316 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:44:00.321 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:44:00.325 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:44:00.326 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:44:30.330 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:44:30.339 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:44:30.340 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:45:00.347 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:45:00.349 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:45:00.350 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:45:30.430 +03:00 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:45:30.448 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:45:30.451 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:46:00.521 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:46:00.527 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:46:00.529 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:46:30.544 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:46:30.554 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:46:30.555 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:47:00.564 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:47:00.567 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:47:00.568 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:47:30.577 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:47:30.579 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:47:30.581 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:48:00.592 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:48:00.598 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:48:00.599 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:48:30.606 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:48:30.608 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:48:30.610 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:49:00.613 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:49:00.631 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:49:00.632 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:49:30.645 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:49:30.665 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:49:30.665 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:50:00.678 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:50:00.683 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:50:00.684 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:50:30.699 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:50:30.702 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:50:30.703 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:51:00.759 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:51:00.763 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:51:00.765 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:51:30.768 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:51:30.770 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:51:30.771 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:52:00.787 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:52:00.790 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:52:00.791 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:52:30.807 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:52:30.812 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:52:30.813 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:53:00.815 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:53:00.818 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:53:00.818 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:53:30.830 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:53:30.833 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:53:30.834 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:54:00.853 +03:00 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:54:00.856 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:54:00.857 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:54:26.066 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/Product?AnimalName=inek - null null
+2026-03-04 09:54:26.070 +03:00 [INF] Executing endpoint 'API.Controllers.ProductController.GetMyProducts (API)'
+2026-03-04 09:54:26.072 +03:00 [INF] Route matched with {action = "GetMyProducts", controller = "Product"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyProducts(Entities.DTOs.Product.ProductFilterDto) on controller API.Controllers.ProductController (API).
+2026-03-04 09:54:26.094 +03:00 [INF] Executing action method API.Controllers.ProductController.GetMyProducts (API) - Validation state: "Valid"
+2026-03-04 09:54:26.104 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."Name", f."UserId", a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Farms" AS f
+LEFT JOIN "Animals" AS a ON f."Id" = a."FarmId"
+WHERE f."UserId" = @__userId_0
+ORDER BY f."Id"
+2026-03-04 09:54:26.107 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:54:26.108 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.109 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.109 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.109 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.110 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.110 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.111 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.111 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.112 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__animalId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."AnimalId", p."Name", p."ProducedAt", p."Quantity", p."SalePrice"
+FROM "Products" AS p
+WHERE p."AnimalId" = @__animalId_0
+2026-03-04 09:54:26.112 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__farmId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."FarmId" = @__farmId_0
+2026-03-04 09:54:26.118 +03:00 [INF] Executed action method API.Controllers.ProductController.GetMyProducts (API), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 24.1332ms.
+2026-03-04 09:54:26.119 +03:00 [INF] Executing OkObjectResult, writing value of type 'Entities.DTOs.Common.PaginatedResponseDto`1[[Entities.DTOs.Product.ProductResponseDto, Entities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-04 09:54:26.119 +03:00 [INF] Executed action API.Controllers.ProductController.GetMyProducts (API) in 46.4614ms
+2026-03-04 09:54:26.119 +03:00 [INF] Executed endpoint 'API.Controllers.ProductController.GetMyProducts (API)'
+2026-03-04 09:54:26.119 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/Product?AnimalName=inek - 200 null application/json; charset=utf-8 53.2231ms
+2026-03-04 09:54:30.859 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:54:30.861 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:54:30.862 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:55:00.870 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:55:00.875 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:55:00.876 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:55:30.884 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:55:30.888 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:55:30.889 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:56:00.920 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:56:00.928 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:56:00.929 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:56:30.934 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:56:30.939 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:56:30.940 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:57:00.945 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:57:00.949 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:57:00.950 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:57:30.954 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:57:30.956 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:57:30.957 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:58:00.959 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:58:00.962 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:58:00.963 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:58:30.965 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:58:30.967 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:58:30.967 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:59:00.984 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:59:00.989 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:59:00.990 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 09:59:30.998 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 09:59:31.003 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 09:59:31.003 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:00:01.008 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 10:00:01.011 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 10:00:01.012 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:00:31.030 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 10:00:31.034 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 10:00:31.035 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:01:01.071 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 10:01:01.075 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 10:01:01.077 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:01:31.087 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 10:01:31.092 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 10:01:31.092 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:02:01.097 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."AnimalTypeId", a."CreatedAt", a."FarmId", a."IsAlive", a."LastProductionTime", a."LifetimeInMinutes", a."Name", a."Price", a."ProductionIntervalInMinutes", a."Type"
+FROM "Animals" AS a
+WHERE a."IsAlive"
+2026-03-04 10:02:01.100 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Animals"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Animals"), 0) + 1,
+                false)
+2026-03-04 10:02:01.102 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+            SELECT setval(
+                pg_get_serial_sequence('"Products"', 'Id'),
+                COALESCE((SELECT MAX("Id") FROM "Products"), 0) + 1,
+                false)
+2026-03-04 10:02:29.646 +03:00 [INF] Application is shutting down...

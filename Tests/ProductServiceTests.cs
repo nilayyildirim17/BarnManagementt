@@ -34,18 +34,27 @@ public class ProductServiceTests
     public async Task SellProduct_UserNotFound_ThrowsException()
     {
         // Arrange
+        var user = new User
+        {
+            Id = 99,
+            Username = "testuser",
+            Email = "test@test.com",
+            Balance = 500
+        };
+
+        _userRepoMock.Setup(x => x.GetByIdAsync(99)).ReturnsAsync(user);
         _userRepoMock.Setup(x => x.GetByIdAsync(1)).ReturnsAsync((User?)null);
 
         var request = new ProductDto { AnimalId = 1, Quantity = 1 };
 
-        // Act
+        // Act 
         var act = async () => await _productService.SellProductAsync(1, request);
 
         // Assert
         await act.Should().ThrowAsync<NotFoundException>()
             .WithMessage("Kullanıcı bulunamadı.");
     }
-
+    
     [Fact]
     public async Task SellProduct_ProductNotFound_ThrowsException()
     {

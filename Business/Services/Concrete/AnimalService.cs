@@ -77,7 +77,7 @@ public class AnimalService : IAnimalService
 
     public async Task<AnimalResponseDto> SellAnimalAsync(int userId, int animalId)
     {
-        var animal = await _animalRepository.GetByIdAsync(animalId);
+        var animal = await _animalRepository.GetByIdAsync(animalId);    
         if (animal == null)
             throw NotFoundException.Animal();
 
